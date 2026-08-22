@@ -1,26 +1,38 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "autopilot-ml-engine"
-version = "0.1.0"
-description = "Autonomous zero-config AutoML with web scraping, dynamic feature synthesis, and verification export."
+name = "syntex-automl"
+version = "0.3.1"
+authors = [
+  { name="Badri Vishal" },
+]
+description = "Ultra-lightweight (<150MB) autonomous machine learning engine with automated hygiene, hybrid stacking, FastAPI interactive UI export, and drift monitoring."
 readme = "README.md"
-authors = [{ name = "Badri Vishal" }]
 license = { text = "MIT" }
-requires-python = ">=3.8"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
     "numpy>=1.22.0",
-    "pandas>=1.5.0",
-    "scikit-learn>=1.2.0",
+    "pandas>=1.4.0",
+    "scipy>=1.8.0",
+    "scikit-learn>=1.1.0",
+    "xgboost>=1.6.0",
     "optuna>=3.0.0",
-    "xgboost>=1.7.0",
-    "beautifulsoup4>=4.11.0",
     "requests>=2.28.0",
-    "joblib>=1.2.0",
-    "lxml>=4.9.0"
+    "beautifulsoup4>=4.11.0",
+    "lxml>=4.9.0",
+    "joblib>=1.2.0"
 ]
 
 [project.urls]
-"Source" = "https://github.com/YOUR_GITHUB_USERNAME/autopilot-ml-engine"
+"Homepage" = "https://github.com/Syntex34x/AutoML"
+"Bug Tracker" = "https://github.com/Syntex34x/AutoML/issues"
+
+[tool.setuptools.packages.find]
+include = ["syntex_automl*"]
