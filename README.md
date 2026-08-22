@@ -17,6 +17,7 @@
   <a href="#-installation">Installation</a> •
   <a href="#-quickstart">Quickstart</a> •
   <a href="#-production-bundle--microservice-suite">Production Suite</a> •
+  <a href="#️-advanced-usage--custom-ingestion">Advanced Usage</a> •
   <a href="#-ecosystem-positioning">Benchmark</a> •
   <a href="#-api-reference">API Reference</a>
 </p>
@@ -34,6 +35,8 @@ From direct HTML web-table ingestion and automated regex-based title/interaction
 ---
 
 ## 🏗️ Architecture & Pipeline Flow
+
+The engine orchestrates data ingestion, tabular hygiene, Bayesian optimization, hybrid stacking, and microservice packaging autonomously:
 
 ```text
 [Input: Raw CSV / Web URL / Live HTML Table]
@@ -171,6 +174,54 @@ python verify.py
 
 ```bash
 python drift_monitor.py
+```
+
+---
+
+## 🛠️ Advanced Usage & Custom Ingestion
+
+### Autonomous Web Scraping
+
+Extract and train directly from HTML tables on live webpages — no separate scraping step required:
+
+```python
+from syntex_automl import AutoWebIngest, AutoEngine
+
+# Ingest a table directly from a webpage
+df = AutoWebIngest.fetch(
+    "https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)",
+    table_idx=2
+)
+
+# Pass the scraped DataFrame directly to the engine
+engine = AutoEngine(data=df, target="Nominal GDP", max_trials=15)
+engine.fit()
+```
+
+### Serving Predictions Outside the Bundled Web UI
+
+The exported `model.pkl` is a fully encapsulated pipeline (preprocessing + hybrid stack), so it can be loaded directly in any Python service — FastAPI, Flask, batch jobs, or notebooks — without depending on `app.py`:
+
+```python
+import joblib
+import pandas as pd
+
+# Load the encapsulated pipeline
+pipeline = joblib.load("./my_model_bundle/model.pkl")
+
+# Pass raw, uncleaned incoming data directly
+new_data = pd.DataFrame({
+    "Pclass": [3, 1],
+    "Sex": ["female", "male"],
+    "Age": [22.0, 38.0],
+    "SibSp": [1, 1],
+    "Parch": [0, 0],
+    "Fare": [7.25, 71.28],
+    "Embarked": ["S", "C"]
+})
+
+predictions = pipeline.predict(new_data)
+print("Predictions:", predictions)
 ```
 
 ---
